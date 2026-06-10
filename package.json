@@ -4,6 +4,10 @@
   "description": "TicketX Fullstack Application",
   "main": "index.js",
   "scripts": {
+    "client:build": "cd client && npm install && npm run build",
+    "server:start": "cd server && npm install && npm start",
+    "deploy:client": "npm run client:build && git checkout -b gh-pages && cp -r client/dist/* . && git add . && git commit -m \"Deploy client to gh-pages\" && git push -u origin gh-pages"
+  },
     "start": "concurrently \"npm run server\" \"npm run client\"",
     "server": "cd server && npm start",
     "client": "cd client && npm run dev",
